@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>te quiero</title>
+    <!-- Enlace a la nueva hoja de estilos para la mascota -->
+    <link rel="stylesheet" href="mascota-style.css">
+    <!-- Icono de la página -->
+    <link rel="icon" type="image/png" href="assets/icono-mascota.png">
+</head>
+<body>
+
+    <!-- Pantalla de inicio, visible por defecto -->
+    <main id="start-screen" class="start-screen-container">
+        <!-- Placeholder para la imagen del Moonflower -->
+        <div id="moonflower-placeholder">MOON FLOWER</div>
+
+        <!-- Subtítulo -->
+        <p class="subtitle">por ahora nuestro hijo</p>
+
+        <!-- Botón interactivo "PRESS START" -->
+        <a href="#" id="start-button">PRESS START</a>
+    </main>
+
+    <!-- Interfaz principal de la mascota, oculta por defecto -->
+    <main id="pet-interface" class="hidden">
+        <div class="pet-room">
+            <!-- Imagen de la mascota, controlada por JS -->
+            <img id="pet-image" src="assets/gato-sentado.png" alt="Mascota">
+            <!-- Burbuja de diálogo para la mascota -->
+            <div id="pet-dialogue" class="hidden"></div>
+            <!-- Contenedor para los botones de acción, ahora flotante y oculto -->
+            <div id="action-menu" class="action-buttons hidden">
+                <button data-action="eat">COMER</button>
+                <button data-action="bathe">BAÑAR</button>
+                <button data-action="sleep">DORMIR</button>
+            </div>
+        </div>
+        <div class="ui-container">
+            <div class="status-bars">
+                <div class="status"><span>FELICIDAD</span><div class="bar"><div class="level happiness"></div></div></div>
+                <div class="status"><span>ENERGÍA</span><div class="bar"><div class="level energy"></div></div></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Contenedor para la carta final, oculto por defecto -->
+    <div id="final-card-container" class="hidden">
+        <div class="final-card">
+            <div class="card-text">
+                <p>¿Sabes qué día es hoy? Feliz aniversario cariño.</p>
+                <p>Es curioso todo y soy feliz con eso.</p>
+            </div>
+            <!-- Reproductor de audio personalizado -->
+            <div class="audio-player">
+                <div class="player-controls-wrapper">
+                    <div class="song-info">
+                        <div class="song-title">I Hear A Symphony</div>
+                        <div class="song-artist">Cody Fry</div>
+                    </div>
+                    <audio id="anniversary-song" src="assets/aniversario.mp3"></audio>
+                    <div id="progress-bar-container">
+                        <div id="progress-bar"></div>
+                    </div>
+                    <button id="play-pause-btn">PLAY</button>
+                </div>
+            </div>
+            <!-- Botón para continuar a la línea de tiempo -->
+            <button id="continue-to-timeline-btn">Continuar</button>
+        </div>
+    </div>
+
+    <!-- Nuevo Contenedor para el Cuaderno Final -->
+    <div id="notebook-final-container" class="hidden">
+        <div id="notebook-content-wrapper">
+            <img src="assets/cuaderno_fondo.png" id="notebook-image" alt="Fondo de Cuaderno">
+            <div id="final-text-box">
+                <div class="text-content">
+                    <p>Sea lo que sea (ノ_・。), que decidas hacer con tu vida, a mí me basta con que tú seas feliz (✿◠‿◠). Aunque sé de sobra que, en realidad, nunca llegaré a pensarlo sinceramente, cuando me mires, quiero ser fuerte y hacer lo que sea para conseguir ayudarte, como una de esas heroínas (ง •̀_•́)ง.</p>
+                    <p>Bueno, lo demás será para cuando te veo... pero sigo queriéndote, me gustas, ¿sabes? (De adelanto, pido perdón por confundirme de tomó ╥﹏╥). Acabando los exámenes, te ruego (con todo mi corazón pixelado ❤) que me dejes verle aunque sea el sábadoooo. Pero eso ya lo veo después... o si te apiadas de este pequeño ser (´｡• ω •｡`).</p>
+                </div>
+            </div>
+            <button id="restart-btn">Volver al Inicio</button>
+        </div>
+    </div>
+
+    <!-- Enlace al nuevo script para la mascota -->
+    <script src="mascota-script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+body {
+    background-color: #000000; /* Fondo negro */
+    color: #ffffff; /* Texto blanco para un buen contraste */
+    /* Fuente monoespaciada para un look de terminal */
+    font-family: 'SF Mono', 'Consolas', 'Menlo', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.error-container h1 {
+    font-size: 7rem;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase; /* Mayúsculas para un estilo más impactante */
+    position: relative;
+    letter-spacing: 0.05em;
+}
+
+.error-container p {
+    font-size: 1.25rem;
+    margin-top: 1rem;
+    margin-bottom: 2.5rem;
+    color: #d1d1d1; /* Un gris claro para el texto secundario */
+}
+
+.links-container a {
+    color: #d1d1d1; /* Color de enlace sutil */
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    position: relative;
+}
+
+.links-container a:hover {
+    color: #ffffff; /* El enlace se vuelve blanco al pasar el ratón */
+}
+
+/* --- Estilos del Efecto Glitch --- */
+
+.glitch {
+    position: relative;
+}
+
+/* Creamos dos copias del texto que se superpondrán */
+.glitch::before,
+.glitch::after {
+    content: attr(data-text); /* Usamos el atributo data-text para el contenido */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000; /* Coincide con el fondo del body */
+}
+
+/* Estilo para la primera copia (cian) */
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 #00ffff; /* Sombra de texto cian */
+    /* Animación principal de movimiento */
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+/* Estilo para la segunda copia (magenta) */
+.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 #ff00ff; /* Sombra de texto magenta */
+    /* Animación secundaria de movimiento y corte */
+    animation: glitch-anim 2s infinite linear alternate-reverse, glitch-anim-2 5s infinite linear alternate-reverse;
+}
+
+/* Animación para mover las capas del glitch */
+@keyframes glitch-anim {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+/* Animación para el efecto de corte (scanline) */
+@keyframes glitch-anim-2 {
+    0% { clip-path: inset(9% 0 92% 0); }
+    25% { clip-path: inset(45% 0 47% 0); }
+    50% { clip-path: inset(85% 0 4% 0); }
+    75% { clip-path: inset(55% 0 27% 0); }
+    100% { clip-path: inset(15% 0 85% 0); }
+}
+
+/* --- Estilos para el Glitch a Pantalla Completa --- */
+
+/* Creamos un overlay en el body cuando tiene la clase .glitch-active */
+body.glitch-active::after {
+    content: '';
+    position: fixed; /* Fijo para cubrir toda la ventana */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000; /* Asegura que esté por encima de todo */
+    pointer-events: none; /* No interfiere con el cursor */
+    
+    /* Fondo con líneas de colores neón para simular distorsión */
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 255, 0.15),
+        rgba(0, 255, 255, 0.15) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+
+    /* Animación de glitch intenso */
+    animation: screen-glitch-anim 0.1s infinite linear;
+}
+
+/* Animación para el efecto de glitch a pantalla completa */
+@keyframes screen-glitch-anim {
+    0% { transform: translate(5px, 2px); clip-path: inset(10% 0 85% 0); }
+    25% { transform: translate(-10px, -5px); clip-path: inset(70% 0 5% 0); }
+    50% { transform: translate(8px, 0px); clip-path: inset(20% 0 40% 0); }
+    75% { transform: translate(-3px, 6px); clip-path: inset(90% 0 2% 0); }
+    100% { transform: translate(12px, -4px); clip-path: inset(40% 0 45% 0); }
+}

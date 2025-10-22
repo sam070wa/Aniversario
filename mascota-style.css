@@ -1,0 +1,1001 @@
+/* Importamos una fuente estilo pixel art desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    /* Fondo de la pantalla de inicio con imagen pixel art */
+    background-image: url('assets/start-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-color: #5c94fc; /* Color de cielo de respaldo */
+    color: #ffffff;
+    font-family: 'Press Start 2P', cursive; /* Aplicamos la fuente pixelada */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Evita barras de scroll innecesarias */
+    position: relative;
+
+    /* Desactiva el suavizado de fuentes para un look más nítido y pixelado */
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    image-rendering: pixelated;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Estilos para la pantalla de inicio */
+.start-screen-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+}
+
+/* Título principal "MOON FLOWER" */
+#moonflower-placeholder {
+    font-size: 4rem;
+    color: #e6e6fa; /* Lavanda claro */
+    text-shadow: 
+        4px 4px 0px #c8a2c8, /* Sombra lavanda oscuro */
+        -4px -4px 0px #5c3a5c; /* Sombra púrpura oscuro */
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+}
+
+/* Marco decorativo pixelado */
+.start-screen-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 8px;
+    background: linear-gradient(90deg, #ffcc00 25%, #d93b00 25%, #d93b00 50%, #ffcc00 50%, #ffcc00 75%, #d93b00 75%);
+    background-size: 32px 8px;
+}
+
+/* Subtítulo pequeño */
+.subtitle {
+    font-size: 0.8rem;
+    color: #ffffff;
+    margin: 0 0 4rem 0;
+    text-shadow: 2px 2px #000000; /* Sombra para legibilidad */
+}
+
+/* Botón "PRESS START" */
+#start-button {
+    font-size: 2.5rem;
+    color: #ffcc00; /* Amarillo/naranja brillante */
+    text-decoration: none;
+    text-shadow: 3px 3px #d93b00; /* Sombra naranja oscuro para dar profundidad */
+    
+    /* Animación de parpadeo */
+    animation: blink 1.2s infinite step-start;
+    transition: color 0.2s;
+}
+
+#start-button:hover {
+    color: #ffffff;
+    text-shadow: 3px 3px #ffcc00;
+}
+
+/* --- Animaciones --- */
+
+/* Animación de parpadeo para el botón */
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Animación de parpadeo para la acción de bañar */
+@keyframes bubble-blink {
+  0%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* Animación de brillo para el Moonflower */
+@keyframes ethereal-glow {
+    from {
+        box-shadow: 0 0 15px #c8a2c8, 0 0 25px #e6e6fa;
+        transform: scale(1);
+    }
+    to {
+        box-shadow: 0 0 25px #c8a2c8, 0 0 40px #e6e6fa, 0 0 50px #c8a2c8;
+        transform: scale(1.05);
+    }
+}
+
+/* --- Animaciones para el Texto de la Carta Final --- */
+
+/* Animación de escritura letra por letra */
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* Animación del cursor parpadeante */
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: #333; } /* Color del cursor */
+}
+
+/* Animación para las partículas de la explosión del corazón */
+@keyframes particle-explode {
+    0% {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+    100% {
+        transform: var(--transform-end); /* Variable CSS para dirección aleatoria */
+        opacity: 0;
+    }
+}
+
+/* Animación para que la carta final aparezca */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* --- Efecto de Fondo Acuático para la Carta Final --- */
+@keyframes water-effect {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+.aquatic-background {
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(100,200,255,0.2) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(100,200,255,0.2) 0%, transparent 50%),
+        url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgMjAwVjBoMjAwVjBIMFYyMDB6TTIwMCAwVjIwMEgwVjBoMjAwWiIgZmlsbD0iI2Q0ZTRmMiIvPjxwYXRoIGQ9Ik0wIDIwMGwxMDAtMTAwTDIwMCAyMDBIMFYyMDB6IiBmaWxsPSIjYjJjZGU1Ii8+PHBhdGggZD0iTTAgMjAwVjBoMjAwVjBIMFYyMDB6TTIwMCAwVjIwMEgwVjBoMjAwWiIgZmlsbD0iI2Q0ZTRmMiIvPjxwYXRoIGQ9Ik0wIDIwMGwxMDAtMTAwTDIwMCAyMDBIMFYyMDB6IiBmaWxsPSIjYjJjZGU1Ii8+PHBhdGggZD0iTTAgMjAwVjBoMjAwVjBIMFYyMDB6TTIwMCAwVjIwMEgwVjBoMjAwWiIgZmlsbD0iI2Q0ZTRmMiIvPjxwYXRoIGQ9Ik0wIDIwMGwxMDAtMTAwTDIwMCAyMDBIMFYyMDB6IiBmaWxsPSIjYjJjZGU1Ii8+PC9zdmc+'); /* Patrón de ondas sutil */
+    background-size: cover, cover, 200px 200px;
+    background-repeat: no-repeat, no-repeat, repeat;
+    animation: water-effect 60s linear infinite;
+}
+
+#final-card-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro semitransparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Por encima de todo */
+    /* Aplicamos la animación de fade-in */
+    animation: fade-in 1.5s ease-out;
+}
+
+.final-card {
+    background-color: #222034; /* Fondo morado oscuro */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro semitransparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Por encima de todo */
+    /* Aplicamos la animación de fade-in */
+    animation: fade-in 1.5s ease-out;
+}
+
+    color: #fff;
+    border: 4px solid #111;
+    box-shadow: 5px 5px 0px #000000;
+    padding: 25px;
+    width: 80%;
+    max-width: 700px; /* Más grande para que quepa todo */
+    text-align: center;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.card-text p { /* Se ajusta el texto para el efecto de escritura y sin comillas */
+    color: #fff;
+    font-size: 0.9rem; /* Ligeramente más pequeño para mejor ajuste */
+    line-height: 1.5;
+    text-align: left; /* Alineamos a la izquierda para el efecto de escritura */
+    
+    /* Estilos para el efecto de escritura */
+    overflow: hidden; /* Oculta el texto que no se ha "escrito" */
+    white-space: nowrap; /* Mantiene el texto en una sola línea mientras se escribe */
+    margin: 0 auto 25px;
+    border-right: .1em solid #fff; /* El cursor */
+    width: 0; /* Inicia sin ancho */
+}
+
+/* --- Estilos para el Reproductor de Audio Rediseñado --- */
+.audio-player {
+    display: flex;
+    flex-direction: column; /* Para que el botón quede debajo */
+    align-items: center; /* Centra el contenido horizontalmente */
+    gap: 10px; /* Espacio entre elementos */
+    background-color: #432836; /* Morado más oscuro para el reproductor */
+    padding: 15px;
+    border: 2px solid #111;
+    margin-top: 20px;
+}
+
+.player-controls-wrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.song-info {
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.song-title {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.song-artist {
+    font-size: 0.7rem;
+    color: #aaa;
+}
+
+#progress-bar-container {
+    width: 100%;
+    height: 10px;
+    background-color: #111;
+    border: 1px solid #000;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: #ff4d4d;
+}
+
+#play-pause-btn {
+    font-family: 'Press Start 2P', cursive;
+    background-color: #ff4d4d;
+    color: #fff;
+    border: 2px solid #111;
+    border-color: #ff7a7a #c43c3c #c43c3c #ff7a7a;
+    font-size: 0.8rem;
+    padding: 8px;
+    cursor: pointer;
+    align-self: flex-start; /* Alinea el botón a la izquierda */
+    min-width: 80px;
+}
+
+#continue-to-timeline-btn {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.9rem;
+    background-color: #c8a2c8; /* Rosa/Lila pixelado */
+    color: white;
+    border: 3px solid #111;
+    border-color: #e6e6fa #5c3a5c #5c3a5c #e6e6fa; /* Borde biselado lila */
+    padding: 12px 20px;
+    cursor: pointer;
+    margin-top: 30px;
+}
+
+#continue-to-timeline-btn:active {
+    background-color: #3e2e3a;
+    border-color: #5c3a5c #e6e6fa #e6e6fa #5c3a5c;
+}
+
+/* --- Estilos de la Interfaz de la Mascota --- */
+
+#pet-interface {
+    width: 100%;
+    height: 100vh;
+    position: relative; 
+    background-color: #000000; /* Fondo negro puro para la interfaz */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pet-room {
+    /* Contenedor de la habitación con proporciones fijas */
+    width: 100%; /* Ocupa el ancho disponible */
+    max-width: 800px; /* Ancho máximo fijo */
+    aspect-ratio: 800 / 448; /* Mantiene la proporción de la imagen original (800x448) */
+    background-color: #000; /* Color de respaldo por si la imagen no carga */
+    background-image: url('assets/fondo-habitacion.jpg'); 
+    background-size: contain; /* Asegura que la imagen encaje sin estirarse */
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative; /* Para posicionar la mascota dentro */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Alineamos la mascota a la parte inferior del contenedor */
+    image-rendering: pixelated; /* Asegura que el fondo se vea pixelado */
+    overflow: hidden; /* Oculta cualquier desbordamiento (fondo negro) */
+}
+
+#pet-image {
+    position: absolute;
+    top: 0; /* La posición inicial será controlada por JS */
+    left: 0; /* La posición inicial será controlada por JS */
+    /* transform será completamente controlado por JS */
+    width: 64px;  /* Tamaño escalado 4x desde 16px */
+    height: 64px; /* Tamaño escalado 4x desde 16px */
+    cursor: pointer;
+    image-rendering: pixelated; /* Mantiene la nitidez del pixel art */
+    z-index: 999; /* Asegura que esté siempre encima del fondo */
+}
+
+/* Estilos para la burbuja de diálogo */
+#pet-dialogue {
+    position: absolute;
+    background-color: #ffe6e6;
+    color: #333;
+    border: 2px solid #ff4d4d;
+    border-radius: 10px; /* Bordes redondeados */
+    padding: 8px;
+    font-family: monospace; /* Fuente estilo pixel art */
+    font-size: 0.8rem;
+    text-align: center;
+    min-width: 100px;
+    max-width: 150px; /* Permite que el texto se ajuste en varias líneas */
+    z-index: 1000;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2); /* Sombra suave */
+    white-space: normal; /* Asegura el ajuste de línea normal */
+    overflow-wrap: break-word; /* Rompe palabras largas si es necesario */
+}
+
+/* Triángulo de la burbuja de diálogo */
+#pet-dialogue::after {
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #ff4d4d; /* El triángulo coincide con el color del borde */
+}
+
+.pet-room .action-buttons {
+    /* Posicionamos el menú de acciones a la derecha de la habitación */
+    position: absolute;
+    right: 10px; /* 10px desde la derecha */
+    bottom: 10px; /* 10px desde el fondo */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ui-container {
+    /* Posicionamos la UI en la esquina superior derecha */
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10; /* Asegura que esté sobre la habitación */
+    background-color: rgba(34, 32, 52, 0.85); /* Fondo semitransparente */
+    padding: 10px;
+    border: 2px solid #111;
+    box-shadow: 3px 3px 0px #00000066; /* Sombra exterior para destacar */
+}
+
+.status-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+}
+
+.bar {
+    width: 100px;
+    height: 15px;
+    background-color: #111;
+    border: 2px solid #000;
+    box-shadow: inset 2px 2px 0px #00000066; /* Sombra interior para efecto 3D */
+}
+
+.bar .level {
+    height: 100%;
+    width: 80%; /* Ancho inicial de ejemplo */
+    background-color: #39ff14; /* Verde para energía */
+}
+
+.bar .level.happiness {
+    background-color: #ffcc00; /* Amarillo para felicidad */
+}
+
+.action-buttons button {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.6rem; /* Fuente más compacta */
+    background-color: #4f3b4b;
+    width: 80px; /* Ancho máximo de 80px */
+    color: white;
+    border-style: solid;
+    border-width: 3px;
+    /* Borde biselado: claro arriba/izquierda, oscuro abajo/derecha */
+    border-color: #9d657f #3e2e3a #3e2e3a #9d657f;
+    padding: 6px; /* Padding reducido para un botón más compacto */
+    cursor: pointer;
+    text-shadow: 1px 1px #000;
+    box-shadow: none; /* Eliminamos la sombra interior para un look más plano */
+}
+
+.action-buttons button:active {
+    background-color: #3e2e3a;
+    /* Al presionar, se invierten los colores del borde para simular que se hunde */
+    border-color: #3e2e3a #9d657f #9d657f #3e2e3a;
+}
+
+/* --- Estilos para la Línea de Tiempo Acuática --- */
+
+/* Animación para que las burbujas floten */
+@keyframes float-up {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-105vh); /* Sube hasta desaparecer por arriba */
+        opacity: 0;
+    }
+}
+
+#timeline-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #2c3e50; /* Azul oscuro base */
+    /* Gradiente sutil para efecto de profundidad */
+    background-image: linear-gradient(to top, #2c3e50, #34495e);
+    overflow: hidden; /* Oculta las burbujas que se salen */
+    z-index: 3000; /* Asegura que esté por encima de todo */
+}
+
+/* Estilo base para una burbuja */
+.bubble {
+    position: absolute;
+    bottom: -20px; /* Empieza desde abajo, fuera de la pantalla */
+    background-color: rgba(173, 216, 230, 0.3); /* Azul claro semitransparente */
+    border: 1px solid #7f8c8d;
+    border-radius: 50%;
+    animation-name: float-up;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+/* Ejemplo de cómo podrías tener diferentes burbujas */
+.bubble.small { width: 8px; height: 8px; animation-duration: 15s; }
+.bubble.medium { width: 12px; height: 12px; animation-duration: 10s; }
+.bubble.large { width: 16px; height: 16px; animation-duration: 8s; }
+
+.timeline-content {
+    position: relative;
+    z-index: 3001;
+    color: white;
+    padding: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timeline-item h2 {
+    font-size: 2rem;
+    color: #ffcc00;
+    text-shadow: 2px 2px #000;
+}
+
+.timeline-item p {
+    font-size: 1rem;
+    line-height: 1.6;
+    text-shadow: 1px 1px #000;
+}
+
+/* --- Estilos para el Corazón de Tetris --- */
+
+#tetris-heart-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+    min-height: 200px; /* Espacio para el corazón */
+}
+
+#heart-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 25px); /* 7 columnas de 25px */
+    grid-template-rows: repeat(6, 25px);    /* 6 filas de 25px */
+    gap: 2px;
+    z-index: 3002; /* Por encima del mensaje oculto */
+}
+
+.heart-piece {
+    width: 25px;
+    height: 25px;
+    background-color: #ff4d4d; /* Color base rojo */
+    border: 1px solid rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.heart-piece:hover {
+    transform: scale(1.2);
+}
+
+/* Damos colores diferentes a algunas piezas */
+.heart-piece:nth-child(1) { background-color: #ff4d4d; } /* Rojo */
+.heart-piece:nth-child(3) { background-color: #ffcc00; } /* Amarillo */
+.heart-piece:nth-child(5) { background-color: #39ff14; } /* Verde */
+.heart-piece:nth-child(7) { background-color: #5c94fc; } /* Azul */
+.heart-piece:nth-child(9) { background-color: #c8a2c8; } /* Lila */
+.heart-piece:nth-child(11) { background-color: #ff4d4d; }
+.heart-piece:nth-child(13) { background-color: #ffcc00; }
+.heart-piece:nth-child(15) { background-color: #39ff14; }
+.heart-piece:nth-child(17) { background-color: #5c94fc; }
+.heart-piece:nth-child(19) { background-color: #c8a2c8; }
+.heart-piece:nth-child(21) { background-color: #ff4d4d; }
+.heart-piece:nth-child(23) { background-color: #ffcc00; }
+.heart-piece:nth-child(25) { background-color: #39ff14; }
+.heart-piece:nth-child(27) { background-color: #5c94fc; }
+
+#revealed-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Estilo de cuadro de diálogo pixelado */
+    background-color: #fff;
+    color: #333;
+    border: 4px solid #111;
+    padding: 20px;
+    max-width: 500px; /* Ancho suficiente para el texto */
+    font-family: monospace;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: left;
+    z-index: 3001; /* Detrás de las piezas del corazón */
+    opacity: 0; /* Inicialmente invisible */
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: translate(-50%, -50%) scale(0.8); /* Estado inicial para la animación */
+}
+
+#revealed-message p {
+    margin-bottom: 1em;
+}
+
+#revealed-message.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1); /* Efecto de escalado al aparecer */
+}
+
+/* Estilo para las partículas de la explosión */
+.particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background-color: white;
+    border-radius: 50%;
+    z-index: 3003; /* Encima de todo */
+    animation: particle-explode 0.5s ease-out forwards;
+}
+
+    font-size: 0.8rem;
+    padding: 8px;
+    cursor: pointer;
+    align-self: flex-start; /* Alinea el botón a la izquierda */
+    min-width: 80px;
+}
+
+/* --- Estilos de la Interfaz de la Mascota --- */
+
+#pet-interface {
+    width: 100%;
+    height: 100vh;
+    position: relative; 
+    background-color: #000000; /* Fondo negro puro para la interfaz */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pet-room {
+    /* Contenedor de la habitación con proporciones fijas */
+    width: 100%; /* Ocupa el ancho disponible */
+    max-width: 800px; /* Ancho máximo fijo */
+    aspect-ratio: 800 / 448; /* Mantiene la proporción de la imagen original (800x448) */
+    background-color: #000; /* Color de respaldo por si la imagen no carga */
+    background-image: url('assets/fondo-habitacion.jpg'); 
+    background-size: contain; /* Asegura que la imagen encaje sin estirarse */
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative; /* Para posicionar la mascota dentro */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Alineamos la mascota a la parte inferior del contenedor */
+    image-rendering: pixelated; /* Asegura que el fondo se vea pixelado */
+    overflow: hidden; /* Oculta cualquier desbordamiento (fondo negro) */
+}
+
+#pet-image {
+    position: absolute;
+    top: 0; /* La posición inicial será controlada por JS */
+    left: 0; /* La posición inicial será controlada por JS */
+    /* transform será completamente controlado por JS */
+    width: 64px;  /* Tamaño escalado 4x desde 16px */
+    height: 64px; /* Tamaño escalado 4x desde 16px */
+    cursor: pointer;
+    image-rendering: pixelated; /* Mantiene la nitidez del pixel art */
+    z-index: 999; /* Asegura que esté siempre encima del fondo */
+}
+
+/* Estilos para la burbuja de diálogo */
+#pet-dialogue {
+    position: absolute;
+    background-color: #ffe6e6;
+    color: #333;
+    border: 2px solid #ff4d4d;
+    border-radius: 10px; /* Bordes redondeados */
+    padding: 8px;
+    font-family: monospace; /* Fuente estilo pixel art */
+    font-size: 0.8rem;
+    text-align: center;
+    min-width: 100px;
+    max-width: 150px; /* Permite que el texto se ajuste en varias líneas */
+    z-index: 1000;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2); /* Sombra suave */
+    white-space: normal; /* Asegura el ajuste de línea normal */
+    overflow-wrap: break-word; /* Rompe palabras largas si es necesario */
+}
+
+/* Triángulo de la burbuja de diálogo */
+#pet-dialogue::after {
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #ff4d4d; /* El triángulo coincide con el color del borde */
+}
+
+.pet-room .action-buttons {
+    /* Posicionamos el menú de acciones a la derecha de la habitación */
+    position: absolute;
+    right: 10px; /* 10px desde la derecha */
+    bottom: 10px; /* 10px desde el fondo */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ui-container {
+    /* Posicionamos la UI en la esquina superior derecha */
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10; /* Asegura que esté sobre la habitación */
+    background-color: rgba(34, 32, 52, 0.85); /* Fondo semitransparente */
+    padding: 10px;
+    border: 2px solid #111;
+    box-shadow: 3px 3px 0px #00000066; /* Sombra exterior para destacar */
+}
+
+.status-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+}
+
+.bar {
+    width: 100px;
+    height: 15px;
+    background-color: #111;
+    border: 2px solid #000;
+    box-shadow: inset 2px 2px 0px #00000066; /* Sombra interior para efecto 3D */
+}
+
+.bar .level {
+    height: 100%;
+    width: 80%; /* Ancho inicial de ejemplo */
+    background-color: #39ff14; /* Verde para energía */
+}
+
+.bar .level.happiness {
+    background-color: #ffcc00; /* Amarillo para felicidad */
+}
+
+.action-buttons button {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.6rem; /* Fuente más compacta */
+    background-color: #4f3b4b;
+    width: 80px; /* Ancho máximo de 80px */
+    color: white;
+    border-style: solid;
+    border-width: 3px;
+    /* Borde biselado: claro arriba/izquierda, oscuro abajo/derecha */
+    border-color: #9d657f #3e2e3a #3e2e3a #9d657f;
+    padding: 6px; /* Padding reducido para un botón más compacto */
+    cursor: pointer;
+    text-shadow: 1px 1px #000;
+    box-shadow: none; /* Eliminamos la sombra interior para un look más plano */
+}
+
+.action-buttons button:active {
+    background-color: #3e2e3a;
+    /* Al presionar, se invierten los colores del borde para simular que se hunde */
+    border-color: #3e2e3a #9d657f #9d657f #3e2e3a;
+}
+
+/* --- Estilos para la Línea de Tiempo Acuática --- */
+
+/* Animación para que las burbujas floten */
+@keyframes float-up {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-105vh); /* Sube hasta desaparecer por arriba */
+        opacity: 0;
+    }
+}
+
+#timeline-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #2c3e50; /* Azul oscuro base */
+    /* Gradiente sutil para efecto de profundidad */
+    background-image: linear-gradient(to top, #2c3e50, #34495e);
+    overflow: hidden; /* Oculta las burbujas que se salen */
+    z-index: 3000; /* Asegura que esté por encima de todo */
+}
+
+/* Estilo base para una burbuja */
+.bubble {
+    position: absolute;
+    bottom: -20px; /* Empieza desde abajo, fuera de la pantalla */
+    background-color: rgba(173, 216, 230, 0.3); /* Azul claro semitransparente */
+    border: 1px solid #7f8c8d;
+    border-radius: 50%;
+    animation-name: float-up;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+/* Ejemplo de cómo podrías tener diferentes burbujas */
+.bubble.small { width: 8px; height: 8px; animation-duration: 15s; }
+.bubble.medium { width: 12px; height: 12px; animation-duration: 10s; }
+.bubble.large { width: 16px; height: 16px; animation-duration: 8s; }
+
+.timeline-content {
+    position: relative;
+    z-index: 3001;
+    color: white;
+    padding: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timeline-item h2 {
+    font-size: 2rem;
+    color: #ffcc00;
+    text-shadow: 2px 2px #000;
+}
+
+.timeline-item p {
+    font-size: 1rem;
+    line-height: 1.6;
+    text-shadow: 1px 1px #000;
+}
+
+/* --- Estilos para el Corazón de Tetris --- */
+
+#tetris-heart-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+    min-height: 200px; /* Espacio para el corazón */
+}
+
+#heart-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 25px); /* 7 columnas de 25px */
+    grid-template-rows: repeat(6, 25px);    /* 6 filas de 25px */
+    gap: 2px;
+    z-index: 3002; /* Por encima del mensaje oculto */
+}
+
+.heart-piece {
+    width: 25px;
+    height: 25px;
+    background-color: #ff4d4d; /* Color base rojo */
+    border: 1px solid rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.heart-piece:hover {
+    transform: scale(1.2);
+}
+
+/* Damos colores diferentes a algunas piezas */
+.heart-piece:nth-child(1) { background-color: #ff4d4d; } /* Rojo */
+.heart-piece:nth-child(3) { background-color: #ffcc00; } /* Amarillo */
+.heart-piece:nth-child(5) { background-color: #39ff14; } /* Verde */
+.heart-piece:nth-child(7) { background-color: #5c94fc; } /* Azul */
+.heart-piece:nth-child(9) { background-color: #c8a2c8; } /* Lila */
+.heart-piece:nth-child(11) { background-color: #ff4d4d; }
+.heart-piece:nth-child(13) { background-color: #ffcc00; }
+.heart-piece:nth-child(15) { background-color: #39ff14; }
+.heart-piece:nth-child(17) { background-color: #5c94fc; }
+.heart-piece:nth-child(19) { background-color: #c8a2c8; }
+.heart-piece:nth-child(21) { background-color: #ff4d4d; }
+.heart-piece:nth-child(23) { background-color: #ffcc00; }
+.heart-piece:nth-child(25) { background-color: #39ff14; }
+.heart-piece:nth-child(27) { background-color: #5c94fc; }
+
+#revealed-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Estilo de cuadro de diálogo pixelado */
+    background-color: #fff;
+    color: #333;
+    border: 4px solid #111;
+    padding: 20px;
+    max-width: 500px; /* Ancho suficiente para el texto */
+    font-family: monospace;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: left;
+    z-index: 3001; /* Detrás de las piezas del corazón */
+    opacity: 0; /* Inicialmente invisible */
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: translate(-50%, -50%) scale(0.8); /* Estado inicial para la animación */
+}
+
+#revealed-message p {
+    margin-bottom: 1em;
+}
+
+#revealed-message.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1); /* Efecto de escalado al aparecer */
+}
+
+/* Estilo para las partículas de la explosión */
+.particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background-color: white;
+    border-radius: 50%;
+    z-index: 3003; /* Encima de todo */
+    animation: particle-explode 0.5s ease-out forwards;
+}
+
+/* --- Estilos para el Cuaderno Final --- */
+#notebook-final-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #e0e0e0; /* Fondo del body cuando está en notebook-view */
+    display: flex; /* Para centrar el contenido del cuaderno */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+#notebook-content-wrapper {
+    position: relative; /* Para que los hijos absolutos se posicionen respecto a este */
+    display: flex; /* Para que la imagen se centre dentro de él */
+    justify-content: center;
+    align-items: center;
+    max-width: 80%; /* Reducido para más margen */
+    max-height: 85vh; /* Reducido para que no toque los bordes */
+    /* El tamaño real será determinado por la imagen */
+}
+
+#notebook-image {
+    width: auto; /* Permitir que la imagen determine su ancho */
+    height: auto; /* Permitir que la imagen determine su alto */
+    max-width: 100%; /* Asegura que no se desborde de su wrapper */
+    max-height: 100%; /* Asegura que no se desborde de su wrapper */
+    object-fit: contain;
+    image-rendering: auto; /* No pixelado para la imagen del cuaderno */
+    z-index: 1; /* Detrás del texto */
+}
+
+#final-text-box {
+    position: absolute; /* Posiciona sobre la imagen del cuaderno */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 65%; /* Ancho relativo al notebook-content-wrapper, ligeramente reducido */
+    max-width: 400px; /* Ancho máximo para el texto */
+    padding: 10px; /* Espacio interno reducido para mejor ajuste */
+    color: #333; /* Color de texto oscuro para el cuaderno */
+    font-family: 'Press Start 2P', cursive; /* Fuente pixelada */
+    font-size: 0.75rem; /* Tamaño de fuente ligeramente reducido para que quepa todo */
+    line-height: 1.6;
+    text-align: center; /* Centra el texto */
+    z-index: 2; /* Encima de la imagen */
+    /* No necesita background-color si la imagen es el fondo */
+}
+
+#final-text-box .text-content p {
+    margin-bottom: 1em; /* Espacio entre párrafos */
+}
+
+#restart-btn {
+    position: absolute;
+    bottom: 5%; /* Ajusta la posición desde abajo del wrapper */
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1rem;
+    background-color: #c8a2c8; /* Color lila "lindo" */
+    color: white;
+    border: 3px solid #111;
+    border-color: #e6e6fa #5c3a5c #5c3a5c #e6e6fa; /* Borde biselado lila */
+    padding: 15px 25px;
+    cursor: pointer;
+    z-index: 3; /* Encima de todo */
+}
+
+#restart-btn:active {
+    background-color: #3e2e3a;
+    border-color: #5c3a5c #e6e6fa #e6e6fa #5c3a5c;
+}
